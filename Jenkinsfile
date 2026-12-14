@@ -2,11 +2,15 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven-3.10.2'
+    }
+
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out source code'
+                echo 'Downloading source code from GitHub'
                 checkout scm
             }
         }
@@ -20,9 +24,10 @@ pipeline {
 
         stage('Build and Test') {
             steps {
-                echo 'Running calculator test cases'
+                echo 'Building and running calculator test cases'
                 bat 'mvn clean test'
             }
+
             post {
                 always {
                     junit 'target/surefire-reports/*.xml'
@@ -32,7 +37,7 @@ pipeline {
 
         stage('Package') {
             steps {
-                echo 'Creating calculator JAR'
+                echo 'Creating calculator JAR file'
                 bat 'mvn package -DskipTests'
             }
         }
@@ -40,11 +45,11 @@ pipeline {
 
     post {
         success {
-            echo 'Calculator pipeline completed successfully!'
+            echo 'Simple Calculator Pipeline Completed Successfully!'
         }
 
         failure {
-            echo 'Pipeline failed. Check the console output.'
+            echo 'Pipeline Failed. Please Check Console Output.'
         }
 
         always {
